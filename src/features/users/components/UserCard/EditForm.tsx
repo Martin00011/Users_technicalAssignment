@@ -1,5 +1,6 @@
-import { Button, Divider, Form, Input } from 'antd';
+import { Button, Divider, Flex, Form, Input, Popconfirm } from 'antd';
 import type { FormFieldsT, UserT } from '../../types';
+import { useState } from 'react';
 
 
 
@@ -15,18 +16,31 @@ type EditFormPropsT = {
 
 export default function EditForm({userData, onSubmit}: EditFormPropsT){
     const [form] = Form.useForm();
+    const [isUpdated, setIsUpdated] = useState<boolean>(false)
 
-    form.setFieldsValue({
-        name: userData.name, 
-        username: userData.username,
-        email: userData.email,
-        street: userData.address.street,
-        suite: userData.address.suite,
-        city: userData.address.city,
-        phone: userData.phone,
-        website: userData.website,
-        companyName: userData.company.name,
-    });
+
+    const autoPopulateForm = (data: UserT)=>{
+        form.setFieldsValue({
+            name: data.name, 
+            username: data.username,
+            email: data.email,
+            street: data.address.street,
+            suite: data.address.suite,
+            city: data.address.city,
+            phone: data.phone,
+            website: data.website,
+            companyName: data.company.name,
+        });
+    }
+
+    const handleUndo = (data: UserT)=>{
+        autoPopulateForm(data);
+        setIsUpdated(false);
+    }
+
+    autoPopulateForm(userData);
+
+    
 
     return (
         <Form
@@ -36,8 +50,9 @@ export default function EditForm({userData, onSubmit}: EditFormPropsT){
             onFinish={onSubmit}
             autoComplete="off"
             layout="vertical"
+            onChange={()=>setIsUpdated(true)}
         >
-            <Divider titlePlacement="start" style={{ borderColor: '#7cb305' }}>Personal</Divider>
+            <Divider titlePlacement="start" style={{ borderColor: '#722ed1' }}>Personal</Divider>
             <Form.Item<FormFieldsT>
                 label="Name"
                 name="name"
@@ -78,7 +93,7 @@ export default function EditForm({userData, onSubmit}: EditFormPropsT){
                 <Input />
             </Form.Item>
             
-            <Divider titlePlacement="start" style={{ borderColor: '#7cb305' }}>Address</Divider>
+            <Divider titlePlacement="start" style={{ borderColor: '#722ed1' }}>Address</Divider>
             <Form.Item<FormFieldsT>
                 label="Street"
                 name="street"
@@ -102,7 +117,7 @@ export default function EditForm({userData, onSubmit}: EditFormPropsT){
             >
                 <Input />
             </Form.Item>
-            <Divider titlePlacement="start" style={{ borderColor: '#7cb305' }}>Company</Divider>
+            <Divider titlePlacement="start" style={{ borderColor: '#722ed1' }}>Company</Divider>
             <Form.Item<FormFieldsT>
                 label="Company Name"
                 name="companyName"
@@ -112,9 +127,20 @@ export default function EditForm({userData, onSubmit}: EditFormPropsT){
             </Form.Item>
 
             <Form.Item label={null}>
-                <Button type="primary" htmlType="submit">
-                    Submit
-                </Button>
+                <Flex gap="1rem">
+                    <Button  variant="solid" color='purple' htmlType="submit">
+                        Submit
+                    </Button>
+                    <Popconfirm
+                        title="Delete the Post"
+                        description="Please confirm Discar all changes!"
+                        onConfirm={()=>handleUndo(userData)}
+                        okText="Yes"
+                        cancelText="No"
+                    >
+                        <Button disabled={!isUpdated}  variant="solid" color='danger'>Undo</Button>
+                    </Popconfirm>
+                </Flex>
             </Form.Item>
         </Form>
     )

@@ -19,6 +19,7 @@ export default function MainModal({children, isModalOpen, handleOk, handleCancel
             onOk={handleOk != undefined ? handleOk : ()=>{}}
             onCancel={handleCancel}
             footer={footer}
+            style={{paddingBottom: "1rem"}}
         >
             {children}
         </Modal>
