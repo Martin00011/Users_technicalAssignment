@@ -4,7 +4,7 @@ import { apiClient, TODOS_EP } from "../../../api/client";
 import type { TodoT } from "../types";
 
 
-export const useGetTodosByUser = (id: number) => {
+export const useGetTodosByUser = (userId: number) => {
     const [todos, setTodos] = useState<TodoT[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
@@ -17,7 +17,7 @@ export const useGetTodosByUser = (id: number) => {
             setIsLoading(true);
 
             try {
-                const res: {data: TodoT[]} = await apiClient.get(`${TODOS_EP}?userId${id}`, {
+                const res: {data: TodoT[]} = await apiClient.get(`${TODOS_EP}?userId${userId}`, {
                     signal: controller.signal,
                 });
 
@@ -37,7 +37,7 @@ export const useGetTodosByUser = (id: number) => {
             controller.abort();
         };
     
-    }, [id]);
+    }, [userId]);
 
     return {todos, isLoading, error};
 };

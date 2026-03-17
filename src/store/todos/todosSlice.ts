@@ -58,9 +58,12 @@ const todosSlice = createSlice({
         },
         setFilters(state, action: PayloadAction<TodosFiltersT>){
             state.filters = action.payload;
+        },
+        resetFilters(state){
+            state.filters = initialState.filters;
         }
     },
 });
 
-export const { setTodos, setTodoAsCompleted, setTodoAsPending, setTodosIsLoading, setTodosError, setPage, setFilters } = todosSlice.actions;
+export const { setTodos, setTodoAsCompleted, setTodoAsPending, setTodosIsLoading, setTodosError, setPage, setFilters, resetFilters } = todosSlice.actions;
 export default todosSlice.reducer;
