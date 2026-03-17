@@ -8,7 +8,8 @@ import type { RootState } from "../../store/store";
 import type { PostsActionT, PostT } from "./types";
 import { useReducer } from "react";
 import PostsList from "./components/PostList";
-import UserCardMain from "../users/components/UserCard/UserCardMain";
+import UserDetails from "../users/components/UserDetails/UserDetails";
+import { Divider } from "antd";
 
 function postsReducer(state: PostT[], action: PostsActionT): PostT[] {
   switch (action.type) {
@@ -32,7 +33,7 @@ function postsReducer(state: PostT[], action: PostsActionT): PostT[] {
 export default function PostsPage(){
   const { userId } = useParams();
 
-  const [posts, dispatch] = useReducer(postsReducer, []);
+  const [ posts, dispatch ] = useReducer(postsReducer, []);
   const { isLoading: isPostsLoading, error } = useLoadPosts(userId!, dispatch);
   const isUserLoading = useSelector((state: RootState)=> state.users.isLoading);
 
@@ -46,14 +47,9 @@ export default function PostsPage(){
 
   return (
     <PostsContext.Provider value={{ posts, user, dispatch }}>
-        <UserCardMain user={user}/>
-        {isPostsLoading 
-          ? 
-            <Loading/> 
-          : 
-            posts.map(el => <h1>{el.title}</h1>)
-        }
-        <PostsList/>
+        <UserDetails />
+        <Divider style={{ paddingInline: '2rem', borderColor: "#33333357" }} titlePlacement="start">{user.name}'s Posts</Divider>
+        {isPostsLoading ? <Loading/> : <PostsList/>}
     </PostsContext.Provider>
   )
 }

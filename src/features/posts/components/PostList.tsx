@@ -1,30 +1,16 @@
-import useUpdatePost from "../hooks/useUpdatePost";
-import Loading from "../../../shared/Loading";
 import { usePostsContext } from "../hooks/usePostsContext";
-import useDeletePost from "../hooks/useDeletePost";
+import { Flex } from "antd";
+import PostCard from "./PostCard";
 
 
 export default function PostsList(){
-    const { dispatch } = usePostsContext();
-    const { mutatePost, isLoading: isUpdateLoading, error: updateError } = useUpdatePost(dispatch);
-    const {deletePost, isLoading: isDeleteLoading, error: deleteError} = useDeletePost(dispatch);
-
-    const handleUpdate = ()=>{
-        mutatePost({title: 'ASD', body: "Test", userId: 1, id: "1"});
-    }
-
-    const handleDelete = ()=>{
-        deletePost("1");
-    }
-
-    if(updateError) return <h1>{updateError}</h1>;
-    if(deleteError) return <h1>{deleteError}</h1>;
+    const { posts } = usePostsContext();
 
     return (
-        <>  
-            {isUpdateLoading || isDeleteLoading && <Loading/>}
-            <button onClick={handleUpdate}>Update</button>
-            <button onClick={handleDelete}>Delete</button>
-        </>
+        <Flex gap="2rem" wrap={true} align="center" justify="center" style={{padding: "2rem"}}>  
+            {
+                posts.length > 0 ? posts.map(p=><PostCard post={p}/>) : <p>No posts yet...</p>
+            }
+        </Flex>
     )
 }

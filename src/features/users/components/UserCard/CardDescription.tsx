@@ -10,7 +10,7 @@ const descriptionStyle: React.CSSProperties = {
 
 const smallTextS: React.CSSProperties = {
     fontSize: "0.6rem",
-    color: "#333333a9"
+    color: "#722ed1ac"
 };
 
 
@@ -32,3 +32,5 @@ export default function CardDescription({user}: UserDescPropsT){
         </Flex>
     )
 }
+
+

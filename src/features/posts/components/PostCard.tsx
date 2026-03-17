@@ -1,0 +1,90 @@
+import { Button, Card, Popconfirm, type CardMetaProps, type CardProps } from "antd";
+import type { EditPostsFormFieldsT, PostT } from "../types";
+// import MainModal from "../../../shared/MainModal";
+import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
+import { useState } from "react";
+import MainModal from "../../../shared/MainModal";
+import useUpdatePost from "../hooks/useUpdatePost";
+import { usePostsContext } from "../hooks/usePostsContext";
+import EditPostsForm from "./EditPostsForm";
+import useDeletePost from "../hooks/useDeletePost";
+
+
+const { Meta } = Card;
+
+
+
+export default function PostCard({ post }: {post: PostT}){
+    const { dispatch } = usePostsContext();
+    const [isOpen, setIsOpen] = useState<boolean>(false);
+    const { mutatePost, isLoading: updateIsLoading, error: updateError } = useUpdatePost(dispatch);
+    const {deletePost, isLoading: deletingIsLoading, error: deleteError} = useDeletePost(dispatch);
+
+    const submitHandler = (data: EditPostsFormFieldsT)=>{
+        mutatePost({...post, ...data});
+        setIsOpen(false);
+    }
+
+    const sharedCardMetaProps: CardMetaProps = {
+        description: <p>{post.body}</p>,
+    };
+
+
+    if(updateError) return <h1>{updateError}</h1>
+    if(deleteError) return <h1>{deleteError}</h1>
+
+    return (
+         <>
+            <Card
+                actions={[
+                    <Button onClick={()=>setIsOpen(!isOpen)} icon={<EditOutlined />} variant="link" color="purple">Edit</Button>,
+                    <Popconfirm
+                        title="Delete the Post"
+                        description="Are you sure to delete this Post?"
+                        onConfirm={()=>deletePost(post.id)}
+                        okText="Yes"
+                        cancelText="No"
+                    >
+                        <Button  icon={<DeleteOutlined />} variant="link" color="danger">Delete</Button>
+                    </Popconfirm>,
+                ]}
+                styles={stylesCardFn}
+                loading={updateIsLoading || deletingIsLoading}
+            >
+                <Meta {...sharedCardMetaProps} title={post.title} />
+            </Card>
+            <MainModal isModalOpen={isOpen} handleCancel={()=>setIsOpen(false)} footer={false} title="Edit User">
+                <EditPostsForm postData={post} onSubmit={submitHandler}/>
+            </MainModal>
+        </>
+    )
+}
+
+
+
+
+//Styles
+
+const stylesCardFn: CardProps['styles'] = {
+    root: {
+        // borderColor: '#696FC7',
+        borderRadius: 8,
+        maxWidth: "32rem",
+        minWidth: "22rem",
+        width: "100%",
+        boxShadow: "0 0 12px 0px #33333381",
+
+    },
+    body: {
+        height: "12rem"
+    },
+    extra: {
+        color: '#696FC7',
+    },
+    title: {
+        fontSize: 16,
+        fontWeight: 500,
+        color: '#722ed1',
+    },
+    
+};

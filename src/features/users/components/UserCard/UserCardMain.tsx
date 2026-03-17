@@ -1,13 +1,12 @@
-import { Avatar, Button, Card, type CardMetaProps, type CardProps } from "antd";
-import type { FormFieldsT, UserT } from "../../types";
+import { Avatar, Button, Card, Popconfirm, type CardMetaProps, type CardProps } from "antd";
+import type {  UserT } from "../../types";
 import { CaretDownOutlined,  CaretUpOutlined,  EditOutlined, EyeOutlined, RollbackOutlined, SaveOutlined } from "@ant-design/icons";
 import { useState } from "react";
 import MainModal from "../../../../shared/MainModal";
 import EditForm from "./EditForm";
-import { useDispatch } from "react-redux";
-import { editUser } from "../../../../store/users/usersSlice";
 import CardDescription from "./CardDescription";
 import { Link } from "react-router";
+import useUpdateUser from "../../hooks/useUpdateUser";
 
 type UserCardPropsT = {
     user: UserT;
@@ -19,61 +18,23 @@ const { Meta } = Card;
 //TODO Improve this Component
 export default function UserCardMain({ user } : UserCardPropsT){
     const [expanded, setExpanded] = useState(false);
-    const [isUserUpdated, setIsUserUpdated] = useState<boolean>(false);
-    const [currentUser, setCurrentUser] = useState<UserT>(user);
     const [isOpen, setIsOpen] = useState<boolean>(false);
-
-    const dispatch = useDispatch();
-
-    const handleOpen = ()=>{
-        setIsOpen(true);
-    }
-
-    const handleClose = ()=>{
-        setIsOpen(false);
-    }
-
-    const toggleActions = ()=>{
-        setExpanded(prev=> !prev);
-    }
-
-    const handleUpdate = (data: FormFieldsT)=>{
-        setCurrentUser(prev=>{
-            return {
-                ...prev,
-                name: data.name,
-                username: data.username,
-                email: data.email,
-                address: {...prev.address, street: data.street, suite: data.suite, city: data.city},
-                phone: data.phone,
-                website: data.website,
-                company: {...prev.company, name: data.companyName}
-            }
-        })
-        setIsUserUpdated(true);
-        handleClose();
-    }
-
-    const handleUndo = ()=>{
-        if(confirm("Are you sure you want to undo your changes?")){
-            setCurrentUser(user);
-            setIsUserUpdated(false);
-        }
-    }
-
-    const handleSubmit = ()=>{
-        dispatch(editUser(currentUser));
-        setIsUserUpdated(false);
-    }
-
-
+    const {currentUser, isUserUpdated, handleSubmit, handleUndo, handleUpdate} = useUpdateUser(user, setIsOpen);
 
     const actions = expanded
     ? [ 
-        <Link to={`/posts/${user.id}`}><Button onClick={toggleActions} icon={<EyeOutlined />} type="link">See Posts</Button></Link>,
-        <Button onClick={handleOpen} icon={<EditOutlined />} type="link" >Edit User</Button>,
-        <Button disabled={isUserUpdated === false} onClick={handleSubmit} icon={<SaveOutlined />} type="link" >Submit</Button>,
-        <Button disabled={isUserUpdated === false} onClick={handleUndo} icon={<RollbackOutlined />} type="link" >Undo</Button>,
+        <Link to={`/posts/${user.id}`}><Button onClick={()=>setExpanded(prev=> !prev)} icon={<EyeOutlined />} variant="link" color="purple">Posts</Button></Link>,
+        <Button onClick={()=>setIsOpen(true)} icon={<EditOutlined />} variant="link" color="purple">Edit</Button>,
+        <Button disabled={isUserUpdated === false} onClick={handleSubmit} icon={<SaveOutlined />} variant="link" color="green">Save</Button>,
+        <Popconfirm
+            title="Undo Changes"
+            description="Are you sure to undo changes?"
+            onConfirm={handleUndo}
+            okText="Yes"
+            cancelText="No"
+        >
+            <Button disabled={isUserUpdated === false} icon={<RollbackOutlined />} variant="link" color="danger">Undo</Button>
+        </Popconfirm>
     ]
         : 
     [];
@@ -90,11 +51,11 @@ export default function UserCardMain({ user } : UserCardPropsT){
                 actions={actions}
                 title={currentUser.username}
                 styles={stylesCardFn}
-                extra={<Button onClick={toggleActions} icon={expanded ? <CaretUpOutlined /> : <CaretDownOutlined />} type="link" >Options</Button>}
+                extra={<Button onClick={()=>setExpanded(prev=> !prev)} icon={expanded ? <CaretUpOutlined /> : <CaretDownOutlined />} variant="link" color="purple">Options</Button>}
             >
                 <Meta {...sharedCardMetaProps} title={currentUser.name} />
             </Card>
-            <MainModal isModalOpen={isOpen} handleCancel={handleClose} footer={false} title="Edit User">
+            <MainModal isModalOpen={isOpen} handleCancel={()=>setIsOpen(false)} footer={false} title="Edit User">
                 <EditForm userData={currentUser} onSubmit={handleUpdate}/>
             </MainModal>
         </>
@@ -104,7 +65,6 @@ export default function UserCardMain({ user } : UserCardPropsT){
 
 
 //Styles
-
 const stylesCardFn: CardProps['styles'] = {
     root: {
         // borderColor: '#696FC7',
@@ -120,7 +80,7 @@ const stylesCardFn: CardProps['styles'] = {
     title: {
         fontSize: 16,
         fontWeight: 500,
-        color: '#A7AAE1',
+        color: '#722ed1',
     },
     
 };

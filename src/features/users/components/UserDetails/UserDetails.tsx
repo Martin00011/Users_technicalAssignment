@@ -1,0 +1,86 @@
+import { Avatar, Descriptions, type DescriptionsProps } from "antd";
+import { usePostsContext } from "../../../posts/hooks/usePostsContext";
+import UserDetailsActions from "./UserDetailsActions";
+import MainModal from "../../../../shared/MainModal";
+import { useState } from "react";
+import EditForm from "../UserCard/EditForm";
+import useUpdateUser from "../../hooks/useUpdateUser";
+
+
+
+const styles: DescriptionsProps['styles'] = {
+  label: {
+    color: '#722ed1',
+  },
+  root: {
+    padding: "2rem"
+  }
+};
+
+
+export default function UserDetails(){
+    const { user } = usePostsContext();
+    const [isOpen, setIsOpen] = useState<boolean>(false);
+    const {currentUser, isUserUpdated, handleSubmit, handleUndo, handleUpdate} = useUpdateUser(user, setIsOpen);
+    
+    const items: DescriptionsProps['items'] = [
+        {
+            label: 'UserName',
+            span: 'filled',
+            children: currentUser.username,
+        },
+        {
+            label: 'Email',
+            span: 'filled',
+            children: currentUser.email,
+        },
+        {
+            label: 'City',
+            children: currentUser.address.city,
+        },
+        {
+            label: 'Street',
+            span: 'filled',
+            children: currentUser.address.street,
+        },
+        {
+            label: 'Suite',
+            children: currentUser.address.suite,
+        },
+        {
+            label: 'Phone',
+            span: 'filled',
+            children: currentUser.phone,
+        },
+        {
+            label: 'Website',
+            children: currentUser.website,
+        },
+        {
+            label: 'Company',
+            children: currentUser.company.name,
+        },
+    ];
+
+    return (
+        <>
+            <Descriptions 
+                styles={styles}  
+                extra={
+                    <UserDetailsActions 
+                        onSave={handleSubmit} 
+                        onUndo={handleUndo} 
+                        onEdit={()=>setIsOpen(true)} 
+                        isDisabled={!isUserUpdated}
+                    />
+                } 
+                bordered 
+                title={<p> <Avatar src="https://uxwing.com/wp-content/themes/uxwing/download/peoples-avatars/man-user-circle-icon.png" /> {currentUser.name}</p>} 
+                items={items} 
+            />
+            <MainModal isModalOpen={isOpen} handleCancel={()=>setIsOpen(false)} footer={false} title="Edit User">
+                <EditForm userData={currentUser} onSubmit={handleUpdate}/>
+            </MainModal>
+        </>
+    )
+}

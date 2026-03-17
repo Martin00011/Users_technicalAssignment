@@ -23,3 +23,8 @@ export type PostsContextType = {
 
 
 export type PostsDispatchT = (action: PostsActionT) => void;
+
+export type EditPostsFormFieldsT ={
+    title: string;
+    body: string;
+}
