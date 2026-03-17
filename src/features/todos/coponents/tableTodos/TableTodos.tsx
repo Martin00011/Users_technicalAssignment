@@ -1,9 +1,51 @@
-import { useSelector } from "react-redux"
+import { useDispatch, useSelector } from "react-redux"
 import type { RootState } from "../../../../store/store"
-import { selectPaginatedTodos } from "../../../../store/todos/todosSelectors"
-import { Space, Table } from "antd"
+import { selectFilteredTodos } from "../../../../store/todos/todosSelectors"
+import { Button, Table, type TableProps } from "antd"
+import { createStaticStyles } from "antd-style";
+import { updateStatus } from "../../../../store/todos/todosSlice";
+import type { TablePaginationPlacement } from "antd/es/table/interface";
 
-const { Column } = Table;
+
+
+export default function TableTodos(){
+    const {isLoading, error} = useSelector((state: RootState)=> state.todos);
+    const todos = useSelector((state: RootState)=> selectFilteredTodos(state));
+    const dispatch = useDispatch();
+    
+    const dataSource: DataType[] = todos.map(t=> ({
+        key: t.id, 
+        title: t.title, 
+        status: t.completed ? "Completed" : "Pending", 
+        action: <Button color="purple" variant="text" onClick={()=>dispatch(updateStatus(t.id))}>{t.completed ? "Set As Pending" : "Set As Completed"}</Button>}
+    ));
+
+    const tableProps = {
+        columns,
+        dataSource,
+        classNames,
+        pagination: { pageSize: 10, simple: true, placement: ["bottomCenter" as TablePaginationPlacement], showSizeChanger: false },
+        sticky: true
+    }
+
+    if(error)return <h1>{error}</h1>
+
+    return (
+        <div style={{padding: "4rem"}}>
+            <Table<DataType>
+                {...tableProps}
+                styles={stylesFn}
+                title={() => "Tasks"}
+                size="large"
+                bordered={true}
+                loading={isLoading}
+            />
+        </div>
+    )
+}
+
+
+
 
 type DataType = {
     key: React.Key;
@@ -11,33 +53,53 @@ type DataType = {
     status: string;
 }
 
-export default function TableTodos(){
-    const todos = useSelector((state: RootState)=> selectPaginatedTodos(state))
-        // const pages = useSelector((state: RootState)=> selectTotalTodosPages(state))
+const columns: TableProps<DataType>['columns'] = [
+  { title: 'Title', dataIndex: 'title', key: 'title' },
+  { title: 'Status', dataIndex: 'status', key: 'status' },
+  { title: 'Action', dataIndex: 'action', key: 'action' },
+];
 
-    const data: DataType[] = todos.map(t=> ({key: t.id, title: t.title, status: t.completed ? "Completed" : "Pending"}))
+///Styles
 
-    return (
-        <Table<DataType> 
-            dataSource={data} 
-            pagination={false} 
-            bordered={true} 
-            style={{margin: "2rem"}}
-            sticky={true}
-        >
-            <Column  title="Title" dataIndex="title" key="title" />
-            <Column title="Status" dataIndex="status" key="status" />
-            
-            <Column
-                title="Action"
-                key="action"
-                render={(_, record: DataType) => (
-                    <Space size="medium">
-                        <a>Invite</a>
-                        <a>Delete</a>
-                    </Space>
-                )}
-            />
-        </Table>
-    )
-}
+const classNames = createStaticStyles(({ css }) => ({
+  root: css`
+    color: #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  `,
+}));
+
+
+const stylesFn: TableProps<DataType>['styles'] = {
+      root: {
+        color: '#e0e0e0',
+        borderRadius: 8,
+        boxShadow: '0 4px 20px rgba(0,0,0,0.3)',
+        margin: "2rem",
+      },
+      title: {
+        backgroundImage: 'linear-gradient(90deg, #722ed1, #836fff)',
+        color: '#fff',
+        fontSize: '1.25rem',
+        fontWeight: 600,
+        padding: '12px 16px',
+      },
+      header: {
+        cell: {
+          fontWeight: 600,
+          fontSize: '0.95rem',
+          color: '#722ed1',
+          padding: '12px 16px',
+          borderBottom: '1px solid rgba(255,255,255,0.08)',
+        },
+      },
+      pagination: {
+        root: {
+          padding: 10,
+        },
+        item: {
+          color: '#722ed1',
+        },
+      },
+};
+

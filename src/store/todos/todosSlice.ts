@@ -35,6 +35,12 @@ const todosSlice = createSlice({
             state.isLoading = false;
             state.error = null;
         },
+        updateStatus(state, action: PayloadAction<number>){
+           const todo = state.todos.find(t => t.id === action.payload)
+            if (todo) {
+                todo.completed = !todo.completed;
+            }
+        },
         setTodoAsCompleted(state, action: PayloadAction<number>){
            const todo = state.todos.find(t => t.id === action.payload)
             if (todo) {
@@ -65,5 +71,5 @@ const todosSlice = createSlice({
     },
 });
 
-export const { setTodos, setTodoAsCompleted, setTodoAsPending, setTodosIsLoading, setTodosError, setPage, setFilters, resetFilters } = todosSlice.actions;
+export const { setTodos, setTodoAsCompleted, setTodoAsPending, setTodosIsLoading, setTodosError, setPage, setFilters, resetFilters, updateStatus } = todosSlice.actions;
 export default todosSlice.reducer;
