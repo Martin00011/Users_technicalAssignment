@@ -1,7 +1,7 @@
 import { useParams } from "react-router";
 import { useLoadPosts } from "./hooks/useLoadPosts";
 import { PostsContext } from "./postContext";
-import Loading from "../../shared/Loading";
+import Loading from "../../shared/components/Loading";
 import { useSelector } from "react-redux";
 import { selectUserById } from "../../store/users/usersSelectors";
 import type { RootState } from "../../store/store";

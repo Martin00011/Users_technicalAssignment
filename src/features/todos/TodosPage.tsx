@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux";
 import { useLoadTodos } from "./hooks/useLoadTodos"
 import type { RootState } from "../../store/store";
-import Loading from "../../shared/Loading";
+import Loading from "../../shared/components/Loading";
 import FilterTodos from "./coponents/filter/FilterTodos";
 import TableTodos from "./coponents/tableTodos/TableTodos";
 

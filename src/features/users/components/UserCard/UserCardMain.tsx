@@ -2,7 +2,7 @@ import { Avatar, Button, Card, Popconfirm, type CardMetaProps, type CardProps } 
 import type {  UserT } from "../../types";
 import { CaretDownOutlined,  CaretUpOutlined,  EditOutlined, EyeOutlined, RollbackOutlined, SaveOutlined } from "@ant-design/icons";
 import { useState } from "react";
-import MainModal from "../../../../shared/MainModal";
+import MainModal from "../../../../shared/components/MainModal";
 import EditForm from "./EditForm";
 import CardDescription from "./CardDescription";
 import { Link } from "react-router";

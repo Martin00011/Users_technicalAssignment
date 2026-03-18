@@ -1,9 +1,8 @@
 import { Button, Card, Popconfirm, type CardMetaProps, type CardProps } from "antd";
 import type { EditPostsFormFieldsT, PostT } from "../types";
-// import MainModal from "../../../shared/MainModal";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import { useState } from "react";
-import MainModal from "../../../shared/MainModal";
+import MainModal from "../../../shared/components/MainModal";
 import useUpdatePost from "../hooks/useUpdatePost";
 import { usePostsContext } from "../hooks/usePostsContext";
 import EditPostsForm from "./EditPostsForm";

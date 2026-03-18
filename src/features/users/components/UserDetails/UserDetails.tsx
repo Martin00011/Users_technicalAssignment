@@ -1,7 +1,7 @@
 import { Avatar, Descriptions, type DescriptionsProps } from "antd";
 import { usePostsContext } from "../../../posts/hooks/usePostsContext";
 import UserDetailsActions from "./UserDetailsActions";
-import MainModal from "../../../../shared/MainModal";
+import MainModal from "../../../../shared/components/MainModal";
 import { useState } from "react";
 import EditForm from "../UserCard/EditForm";
 import useUpdateUser from "../../hooks/useUpdateUser";

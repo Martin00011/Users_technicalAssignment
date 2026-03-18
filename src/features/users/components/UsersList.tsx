@@ -1,4 +1,4 @@
-import Loading from "../../../shared/Loading";
+import Loading from "../../../shared/components/Loading";
 import type { RootState } from "../../../store/store";
 import { useSelector } from "react-redux";
 import UserCardMain from "./UserCard/UserCardMain";
