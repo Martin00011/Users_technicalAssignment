@@ -22,11 +22,15 @@ export default function useUpdatePost(dispatch: PostsDispatchT) {
     } catch (err) {
       if (!axios.isCancel(err)) {
         setError("Failed to update post!");
+        return 
       }
+      setError("Something went wrong!")
     } finally {
       setIsLoading(false);
     }
   };
 
-  return { mutatePost, isLoading, error };
+  const removeUpdateErr = () => setError(null);
+
+  return { mutatePost, isLoading, error, removeUpdateErr };
 }

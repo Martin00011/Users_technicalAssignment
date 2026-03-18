@@ -7,7 +7,7 @@ import useUpdatePost from "../hooks/useUpdatePost";
 import { usePostsContext } from "../hooks/usePostsContext";
 import EditPostsForm from "./EditPostsForm";
 import useDeletePost from "../hooks/useDeletePost";
-import ErrorAlert from "../../../shared/components/ErrorAlert";
+import useAppNotification from "../../../hooks/useNotification";
 
 
 const { Meta } = Card;
@@ -16,20 +16,28 @@ const { Meta } = Card;
 export default function PostCard({ post }: {post: PostT}){
     const { dispatch } = usePostsContext();
     const [isOpen, setIsOpen] = useState<boolean>(false);
-    const { mutatePost, isLoading: updateIsLoading, error: updateError } = useUpdatePost(dispatch);
-    const {deletePost, isLoading: deletingIsLoading, error: deleteError} = useDeletePost(dispatch);
+    const { mutatePost, isLoading: updateIsLoading, error: updateError, removeUpdateErr } = useUpdatePost(dispatch);
+    const {deletePost, isLoading: deletingIsLoading, error: deleteError, removeDeleteErr} = useDeletePost(dispatch);
+    const {contextHolder, openNotificationWithIcon} = useAppNotification();
 
     const submitHandler = (data: EditPostsFormFieldsT)=>{
         mutatePost({...post, ...data});
         setIsOpen(false);
     }
 
-    //TODO: Make it with notifications
-    if(updateError) return <ErrorAlert description={`Failed to update Post! Reason: ${updateError}`}/>;
-    if(deleteError) return <ErrorAlert description={`Failed to delete Post! Reason: ${deleteError}`}/>;
+    if(updateError){
+        openNotificationWithIcon("error", "Update Error", `${updateError}`);
+        removeUpdateErr();
+    };
+    if(deleteError){
+        openNotificationWithIcon("error", "Delete Error", `${deleteError}`);
+        removeDeleteErr()
+    };
+
 
     return (
          <>
+            {contextHolder}
             <Card
                 actions={[
                     <Button onClick={()=>setIsOpen(!isOpen)} icon={<EditOutlined />} variant="link" color="purple">Edit</Button>,

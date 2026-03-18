@@ -11,7 +11,7 @@ export default function useDeletePost(dispatch: PostsDispatchT) {
     setError(null);
 
     try {
-      await apiClient.delete(`${USER_POSTS_EP}/${postId}`);
+      await apiClient.delete(`${USER_POSTS_EP}asd/${postId}`);
 
       dispatch({
         type: "DELETE_POST",
@@ -24,5 +24,7 @@ export default function useDeletePost(dispatch: PostsDispatchT) {
     }
   };
 
-  return { deletePost, isLoading, error };
+  const removeDeleteErr = ()=>setError(null);
+
+  return { deletePost, isLoading, error, removeDeleteErr };
 }
