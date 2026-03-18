@@ -56,9 +56,9 @@ export default function PostCard({ post }: {post: PostT}){
             >
                 <Meta description={<p>{post.body}</p>} title={post.title} />
             </Card>
-            {isOpen && <MainModal isModalOpen={isOpen} handleCancel={()=>setIsOpen(false)} footer={false} title="Edit User">
+            <MainModal isModalOpen={isOpen} handleCancel={()=>setIsOpen(false)} footer={false} title="Edit User">
                 <EditPostsForm postData={post} onSubmit={submitHandler}/>
-            </MainModal>}
+            </MainModal>
         </>
     )
 }

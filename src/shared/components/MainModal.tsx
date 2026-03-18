@@ -20,6 +20,7 @@ export default function MainModal({children, isModalOpen, handleOk, handleCancel
             onCancel={handleCancel}
             footer={footer}
             style={{paddingBottom: "1rem"}}
+            destroyOnHidden={true}
         >
             {children}
         </Modal>

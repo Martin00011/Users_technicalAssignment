@@ -52,10 +52,9 @@ export default function UserCardMain({ user } : UserCardPropsT){
             >
                 <Meta {...metaCardProps} title={currentUser.name} />
             </Card>
-            {isOpen && <MainModal isModalOpen={isOpen} handleCancel={()=>setIsOpen(false)} footer={false} title="Edit User">
+            <MainModal isModalOpen={isOpen} handleCancel={()=>setIsOpen(false)} footer={false} title="Edit User">
                 <EditForm userData={currentUser} onSubmit={handleUpdate}/>
             </MainModal>
-            }
         </>
     );
 }
