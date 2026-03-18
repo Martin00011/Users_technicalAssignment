@@ -1,23 +1,18 @@
 import { Button, Divider, Flex, Form, Input, Popconfirm } from 'antd';
-import type { FormFieldsT, UserT } from '../../types';
-import { useState } from 'react';
-
-
+import type { FormFieldsT, UserT } from '../types';
+import { useEffect, useState } from 'react';
+import { buildRules } from '../../../shared/utils/validationRules';
 
 
 type EditFormPropsT = {
     userData: UserT,
     onSubmit: (data: FormFieldsT)=>void
 }
-//TODO: Add other fields
-
-
 
 
 export default function EditForm({userData, onSubmit}: EditFormPropsT){
     const [form] = Form.useForm();
     const [isUpdated, setIsUpdated] = useState<boolean>(false)
-
 
     const autoPopulateForm = (data: UserT)=>{
         form.setFieldsValue({
@@ -38,7 +33,9 @@ export default function EditForm({userData, onSubmit}: EditFormPropsT){
         setIsUpdated(false);
     }
 
-    autoPopulateForm(userData);
+    useEffect(()=>{
+        autoPopulateForm(userData);
+    }, [userData])
 
     
 
@@ -56,7 +53,7 @@ export default function EditForm({userData, onSubmit}: EditFormPropsT){
             <Form.Item<FormFieldsT>
                 label="Name"
                 name="name"
-                rules={[{ required: true, message: 'Name is required!' }]}
+                rules={buildRules({field: "Name", min: 3})}
             >
                 <Input style={{margin:"0 auto"}} />
             </Form.Item>
@@ -64,7 +61,7 @@ export default function EditForm({userData, onSubmit}: EditFormPropsT){
             <Form.Item<FormFieldsT>
                 label="Username"
                 name="username"
-                rules={[{ required: true, message: 'Please input your username!' }]}
+                rules={buildRules({field: "Username", min: 3})}
             >
                 <Input />
             </Form.Item>
@@ -72,7 +69,7 @@ export default function EditForm({userData, onSubmit}: EditFormPropsT){
             <Form.Item<FormFieldsT>
                 label="Email"
                 name="email"
-                rules={[{ required: true, message: 'Please input your email!', type: "email"}]}
+                rules={buildRules({ field: "Email", type: "email" })}
             >
                 <Input />
             </Form.Item>
@@ -80,7 +77,7 @@ export default function EditForm({userData, onSubmit}: EditFormPropsT){
             <Form.Item<FormFieldsT>
                 label="Phone"
                 name="phone"
-                rules={[{ required: true, message: 'Phone must be at least 9 symbols!', min: 9}]}
+                rules={buildRules({field: "Phone", min: 9})}
             >
                 <Input />
             </Form.Item>
@@ -88,7 +85,7 @@ export default function EditForm({userData, onSubmit}: EditFormPropsT){
             <Form.Item<FormFieldsT>
                 label="Website"
                 name="website"
-                rules={[{ required: true, message: 'Please input your Website!' }]}
+                rules={buildRules({ field: "Website", min: 6})}
             >
                 <Input />
             </Form.Item>
@@ -97,7 +94,7 @@ export default function EditForm({userData, onSubmit}: EditFormPropsT){
             <Form.Item<FormFieldsT>
                 label="Street"
                 name="street"
-                rules={[{ required: true, message: 'Please input your Street!' }]}
+                rules={buildRules({field: "Street", min: 3})}
             >
                 <Input />
             </Form.Item>
@@ -105,7 +102,7 @@ export default function EditForm({userData, onSubmit}: EditFormPropsT){
             <Form.Item<FormFieldsT>
                 label="Suite"
                 name="suite"
-                rules={[{ required: true, message: 'Please input your City!' }]}
+                rules={buildRules({field: "Suite", min: 3})}
             >
                 <Input />
             </Form.Item>
@@ -113,7 +110,7 @@ export default function EditForm({userData, onSubmit}: EditFormPropsT){
             <Form.Item<FormFieldsT>
                 label="City"
                 name="city"
-                rules={[{ required: true, message: 'Please input your City!' }]}
+                rules={buildRules({field: "City", min: 3})}
             >
                 <Input />
             </Form.Item>
@@ -121,7 +118,7 @@ export default function EditForm({userData, onSubmit}: EditFormPropsT){
             <Form.Item<FormFieldsT>
                 label="Company Name"
                 name="companyName"
-                rules={[{ required: true, message: 'Please input your Company Name!' }]}
+                rules={buildRules({field: "Company Name", min: 3})}
             >
                 <Input />
             </Form.Item>

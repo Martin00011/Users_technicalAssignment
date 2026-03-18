@@ -2,9 +2,7 @@ import { Button, Flex, Form, Popconfirm } from 'antd';
 import type { EditPostsFormFieldsT, PostT } from '../types';
 import TextArea from 'antd/es/input/TextArea';
 import { useEffect, useState } from 'react';
-import useAppNotification from '../../../hooks/useNotification';
-import { postSchema } from '../schemas/postSchema';
-import { z } from "zod";
+import { buildRules } from '../../../shared/utils/validationRules';
 
 
 type EditFormPropsT = {
@@ -12,12 +10,10 @@ type EditFormPropsT = {
     onSubmit: (data: EditPostsFormFieldsT)=>void
 }
 
-type FormErrors = z.inferFlattenedErrors<typeof postSchema>["fieldErrors"];
 
 export default function EditPostsForm({postData, onSubmit}: EditFormPropsT){
     const [form] = Form.useForm();
     const [ isUpdated, setIsUpdated ] = useState<boolean>(false);
-    const { contextHolder, openNotificationWithIcon } = useAppNotification();
 
     const autoPopulateForm = (data: PostT)=>{
         form.setFieldsValue({
@@ -31,17 +27,6 @@ export default function EditPostsForm({postData, onSubmit}: EditFormPropsT){
         setIsUpdated(false);
     }
 
-    const handleSubmit = (data: EditPostsFormFieldsT)=>{
-        const validationResult = postSchema.safeParse(data);
-
-        if(!validationResult.success){
-            const errors: FormErrors = validationResult.error.flatten().fieldErrors;
-            Object.keys(errors)
-            .map((key) => openNotificationWithIcon("error", "Form Error!", errors[key as keyof FormErrors]?.[0] ?? ""));
-            return;
-        }
-        onSubmit(data)
-    }
     
     useEffect(() => {
         autoPopulateForm(postData);
@@ -52,17 +37,15 @@ export default function EditPostsForm({postData, onSubmit}: EditFormPropsT){
             name="basic"
             form={form}
             initialValues={{ remember: true }}
-            onFinish={handleSubmit}
+            onFinish={onSubmit}
             autoComplete="off"
             layout="vertical"
             onChange={()=>setIsUpdated(true)}
         >
-            {contextHolder}
-
             <Form.Item<EditPostsFormFieldsT>
                 label="Title"
                 name="title"
-                rules={[{ required: true, message: 'Title is required!'}]}
+                rules={buildRules({field: "Title", min: 3})}
             >
                 <TextArea rows={2} />
 
@@ -70,8 +53,7 @@ export default function EditPostsForm({postData, onSubmit}: EditFormPropsT){
             <Form.Item<EditPostsFormFieldsT>
                 label="Body"
                 name="body"
-                rules={[{ required: true, message: 'Body is required!'}]}
-                
+                rules={buildRules({field: "Body", min: 3})}
             >
                 <TextArea rows={4} />
             </Form.Item>

@@ -3,7 +3,7 @@ import type {  UserT } from "../../types";
 import { CaretDownOutlined,  CaretUpOutlined,  EditOutlined, EyeOutlined, RollbackOutlined, SaveOutlined } from "@ant-design/icons";
 import { useState } from "react";
 import MainModal from "../../../../shared/components/MainModal";
-import EditForm from "./EditForm";
+import EditForm from "../EditForm";
 import CardDescription from "./CardDescription";
 import { Link } from "react-router";
 import useUpdateUser from "../../hooks/useUpdateUser";
