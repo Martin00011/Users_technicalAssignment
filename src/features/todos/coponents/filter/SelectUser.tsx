@@ -30,6 +30,5 @@ export default function SelectUser(){
                 value={filters.userId}
             />
         </div>
-        
     )
 }

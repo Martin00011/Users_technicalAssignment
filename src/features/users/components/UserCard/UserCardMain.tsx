@@ -21,8 +21,7 @@ export default function UserCardMain({ user } : UserCardPropsT){
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const {currentUser, isUserUpdated, handleSubmit, handleUndo, handleUpdate} = useUpdateUser(user, setIsOpen);
 
-    const actions = expanded
-    ? [ 
+    const actions = [ 
         <Link to={`/posts/${user.id}`}><Button onClick={()=>setExpanded(prev=> !prev)} icon={<EyeOutlined />} variant="link" color="purple">Posts</Button></Link>,
         <Button onClick={()=>setIsOpen(true)} icon={<EditOutlined />} variant="link" color="purple">Edit</Button>,
         <Button disabled={isUserUpdated === false} onClick={handleSubmit} icon={<SaveOutlined />} variant="link" color="green">Save</Button>,
@@ -35,12 +34,10 @@ export default function UserCardMain({ user } : UserCardPropsT){
         >
             <Button disabled={isUserUpdated === false} icon={<RollbackOutlined />} variant="link" color="danger">Undo</Button>
         </Popconfirm>
-    ]
-        : 
-    [];
+    ];
 
     
-    const sharedCardMetaProps: CardMetaProps = {
+    const metaCardProps: CardMetaProps = {
         avatar: <Avatar src="https://uxwing.com/wp-content/themes/uxwing/download/peoples-avatars/man-user-circle-icon.png" />,
         description: <CardDescription user={currentUser}/>,
     };
@@ -48,12 +45,12 @@ export default function UserCardMain({ user } : UserCardPropsT){
     return (
         <>
             <Card
-                actions={actions}
+                actions={expanded ? actions : []}
                 title={currentUser.username}
                 styles={stylesCardFn}
                 extra={<Button onClick={()=>setExpanded(prev=> !prev)} icon={expanded ? <CaretUpOutlined /> : <CaretDownOutlined />} variant="link" color="purple">Options</Button>}
             >
-                <Meta {...sharedCardMetaProps} title={currentUser.name} />
+                <Meta {...metaCardProps} title={currentUser.name} />
             </Card>
             <MainModal isModalOpen={isOpen} handleCancel={()=>setIsOpen(false)} footer={false} title="Edit User">
                 <EditForm userData={currentUser} onSubmit={handleUpdate}/>

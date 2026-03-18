@@ -1,4 +1,4 @@
-import { Avatar, Descriptions, type DescriptionsProps } from "antd";
+import { Avatar, Descriptions, Divider, type DescriptionsProps } from "antd";
 import { usePostsContext } from "../../../posts/hooks/usePostsContext";
 import UserDetailsActions from "./UserDetailsActions";
 import MainModal from "../../../../shared/components/MainModal";
@@ -81,6 +81,7 @@ export default function UserDetails(){
             <MainModal isModalOpen={isOpen} handleCancel={()=>setIsOpen(false)} footer={false} title="Edit User">
                 <EditForm userData={currentUser} onSubmit={handleUpdate}/>
             </MainModal>
+            <Divider style={{ paddingInline: '2rem', borderColor: "#33333357" }} titlePlacement="start">{user.name}'s Posts</Divider>
         </>
     )
 }

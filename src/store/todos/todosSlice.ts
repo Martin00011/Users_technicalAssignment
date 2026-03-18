@@ -1,17 +1,16 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { TodosFiltersT, TodoT } from "../../features/todos/types";
+import { fetchTodos } from "./todosThunks";
 
 
-
-
-interface TodosState {
+type TodosState = {
     todos: TodoT[];
     isLoading: boolean;
     error: string | null;
     currentPage: number;
     pageSize: number;
     filters: TodosFiltersT
-}
+};
 
 const initialState: TodosState = {
     todos: [],
@@ -68,8 +67,38 @@ const todosSlice = createSlice({
         resetFilters(state){
             state.filters = initialState.filters;
         }
+        
+    },
+    extraReducers: (builder) => {
+        builder
+        .addCase(fetchTodos.pending, (state) => {
+            state.isLoading = true;
+            state.error = null;
+        })
+        .addCase(fetchTodos.fulfilled, (state, action: PayloadAction<TodoT[]>) => {
+            state.isLoading = false;
+            state.todos = action.payload;
+        })
+        .addCase(fetchTodos.rejected, (state, action) => {
+            state.isLoading = false;
+            state.error = action.payload as string;
+        })
     },
 });
 
-export const { setTodos, setTodoAsCompleted, setTodoAsPending, setTodosIsLoading, setTodosError, setPage, setFilters, resetFilters, updateStatus } = todosSlice.actions;
+
+
+export const { 
+    setTodos, 
+    setTodoAsCompleted, 
+    setTodoAsPending, 
+    setTodosIsLoading, 
+    setTodosError, 
+    setPage, 
+    setFilters, 
+    resetFilters, 
+    updateStatus 
+} = todosSlice.actions;
+
+
 export default todosSlice.reducer;

@@ -1,4 +1,4 @@
-import { Button, Card, Popconfirm, type CardMetaProps, type CardProps } from "antd";
+import { Button, Card, Popconfirm, type CardProps } from "antd";
 import type { EditPostsFormFieldsT, PostT } from "../types";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import { useState } from "react";
@@ -7,10 +7,10 @@ import useUpdatePost from "../hooks/useUpdatePost";
 import { usePostsContext } from "../hooks/usePostsContext";
 import EditPostsForm from "./EditPostsForm";
 import useDeletePost from "../hooks/useDeletePost";
+import ErrorAlert from "../../../shared/components/ErrorAlert";
 
 
 const { Meta } = Card;
-
 
 
 export default function PostCard({ post }: {post: PostT}){
@@ -24,13 +24,9 @@ export default function PostCard({ post }: {post: PostT}){
         setIsOpen(false);
     }
 
-    const sharedCardMetaProps: CardMetaProps = {
-        description: <p>{post.body}</p>,
-    };
-
-
-    if(updateError) return <h1>{updateError}</h1>
-    if(deleteError) return <h1>{deleteError}</h1>
+    //TODO: Make it with notifications
+    if(updateError) return <ErrorAlert description={`Failed to update Post! Reason: ${updateError}`}/>;
+    if(deleteError) return <ErrorAlert description={`Failed to delete Post! Reason: ${deleteError}`}/>;
 
     return (
          <>
@@ -50,7 +46,7 @@ export default function PostCard({ post }: {post: PostT}){
                 styles={stylesCardFn}
                 loading={updateIsLoading || deletingIsLoading}
             >
-                <Meta {...sharedCardMetaProps} title={post.title} />
+                <Meta description={<p>{post.body}</p>} title={post.title} />
             </Card>
             <MainModal isModalOpen={isOpen} handleCancel={()=>setIsOpen(false)} footer={false} title="Edit User">
                 <EditPostsForm postData={post} onSubmit={submitHandler}/>

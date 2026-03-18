@@ -9,7 +9,7 @@ import type { PostsActionT, PostT } from "./types";
 import { useReducer } from "react";
 import PostsList from "./components/PostList";
 import UserDetails from "../users/components/UserDetails/UserDetails";
-import { Divider } from "antd";
+import ErrorAlert from "../../shared/components/ErrorAlert";
 
 function postsReducer(state: PostT[], action: PostsActionT): PostT[] {
   switch (action.type) {
@@ -32,7 +32,6 @@ function postsReducer(state: PostT[], action: PostsActionT): PostT[] {
 
 export default function PostsPage(){
   const { userId } = useParams();
-
   const [ posts, dispatch ] = useReducer(postsReducer, []);
   const { isLoading: isPostsLoading, error } = useLoadPosts(userId!, dispatch);
   const isUserLoading = useSelector((state: RootState)=> state.users.isLoading);
@@ -41,15 +40,13 @@ export default function PostsPage(){
       selectUserById(state, userId!)
   )
 
-  if(error) return <h1>{error}</h1>;
-  if(user == undefined || isUserLoading) return <Loading/>;
-  if(user === null) return <h1>User not exist!</h1>;
+  if(user === undefined || isUserLoading) return <Loading/>;
+  if(user === null) return <ErrorAlert title="User 404" description="User not exist!"/>;
 
   return (
     <PostsContext.Provider value={{ posts, user, dispatch }}>
         <UserDetails />
-        <Divider style={{ paddingInline: '2rem', borderColor: "#33333357" }} titlePlacement="start">{user.name}'s Posts</Divider>
-        {isPostsLoading ? <Loading/> : <PostsList/>}
+        {error ? <ErrorAlert description={error}/> : isPostsLoading ? <Loading/> : <PostsList/>}
     </PostsContext.Provider>
   )
 }

@@ -22,7 +22,10 @@ export const useLoadPosts = (userId: string, dispatch: PostsDispatchT ) => {
             } catch (error) {
                 if (!axios.isCancel(error)) {
                     setError("Failed to fetch Posts!");
+                    return
                 }
+                // setError("Something went wrong!");
+
             } finally {
                 setIsLoading(false);
             }

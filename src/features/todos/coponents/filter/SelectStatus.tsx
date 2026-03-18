@@ -25,8 +25,7 @@ export default function SelectStatus(){
                 optionType="button"
                 buttonStyle="solid"
                 value={filters.status}
-                onChange={onChange}
-                
+                onChange={onChange}   
             />
         </div>
     )

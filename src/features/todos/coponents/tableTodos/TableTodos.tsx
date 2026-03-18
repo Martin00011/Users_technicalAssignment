@@ -5,6 +5,7 @@ import { Button, Table, type TableProps } from "antd"
 import { createStaticStyles } from "antd-style";
 import { updateStatus } from "../../../../store/todos/todosSlice";
 import type { TablePaginationPlacement } from "antd/es/table/interface";
+import ErrorAlert from "../../../../shared/components/ErrorAlert";
 
 
 
@@ -28,7 +29,7 @@ export default function TableTodos(){
         sticky: true
     }
 
-    if(error)return <h1>{error}</h1>
+    if(error)return <ErrorAlert description={error} />
 
     return (
         <div className="table-container">

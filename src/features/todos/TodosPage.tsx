@@ -7,12 +7,10 @@ import TableTodos from "./coponents/tableTodos/TableTodos";
 
 
 export default function TodosPage(){
-
     useLoadTodos();
-    const {isLoading, error} = useSelector((state: RootState)=> state.todos)
+    const {isLoading} = useSelector((state: RootState)=> state.todos)
 
     if(isLoading) return <Loading/>;
-    if(error) return <h1>{error}</h1>
 
     return (
         <>
