@@ -1,19 +1,18 @@
-import { useSelector } from "react-redux";
 import { useLoadTodos } from "./hooks/useLoadTodos"
-import type { RootState } from "../../store/store";
-import Loading from "../../shared/components/Loading";
 import FilterTodos from "./coponents/filter/FilterTodos";
 import TableTodos from "./coponents/tableTodos/TableTodos";
+import { Divider } from "antd";
+import { ScheduleOutlined } from "@ant-design/icons";
 
 
 export default function TodosPage(){
     useLoadTodos();
-    const {isLoading} = useSelector((state: RootState)=> state.todos)
-
-    if(isLoading) return <Loading/>;
 
     return (
         <>
+            <Divider style={{ borderColor: '#722ed188' }}>
+                <h1 style={{color: "#722ed1", margin: "1rem"}}>All Tasks <ScheduleOutlined /></h1>
+            </Divider>
             <FilterTodos />
             <TableTodos/>
         </>

@@ -5,6 +5,7 @@ import MainModal from "../../../../shared/components/MainModal";
 import { useState } from "react";
 import EditForm from "../EditForm";
 import useUpdateUser from "../../hooks/useUpdateUser";
+import initialsBuilder from "../../../../shared/utils/initialsBuilder";
 
 
 
@@ -75,7 +76,7 @@ export default function UserDetails(){
                     />
                 } 
                 bordered 
-                title={<p> <Avatar src="https://uxwing.com/wp-content/themes/uxwing/download/peoples-avatars/man-user-circle-icon.png" /> {currentUser.name}</p>} 
+                title={<p> <Avatar style={{ backgroundColor: '#722ed1' }}>{initialsBuilder(user.name)}</Avatar> {currentUser.name}</p>} 
                 items={items} 
             />
             <MainModal  isModalOpen={isOpen} handleCancel={()=>setIsOpen(false)} footer={false} title="Edit User">

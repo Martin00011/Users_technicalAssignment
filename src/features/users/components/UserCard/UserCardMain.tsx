@@ -7,6 +7,7 @@ import EditForm from "../EditForm";
 import CardDescription from "./CardDescription";
 import { Link } from "react-router";
 import useUpdateUser from "../../hooks/useUpdateUser";
+import initialsBuilder from "../../../../shared/utils/initialsBuilder";
 
 type UserCardPropsT = {
     user: UserT;
@@ -15,7 +16,6 @@ type UserCardPropsT = {
 
 const { Meta } = Card;
 
-//TODO Improve this Component
 export default function UserCardMain({ user } : UserCardPropsT){
     const [expanded, setExpanded] = useState(false);
     const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -38,7 +38,7 @@ export default function UserCardMain({ user } : UserCardPropsT){
 
     
     const metaCardProps: CardMetaProps = {
-        avatar: <Avatar src="https://uxwing.com/wp-content/themes/uxwing/download/peoples-avatars/man-user-circle-icon.png" />,
+        avatar: <Avatar style={{ backgroundColor: '#722ed1' }}>{initialsBuilder(user.name)}</Avatar>,
         description: <CardDescription user={currentUser}/>,
     };
 
@@ -66,8 +66,7 @@ const stylesCardFn: CardProps['styles'] = {
     root: {
         // borderColor: '#696FC7',
         borderRadius: 8,
-        maxWidth: "32rem",
-        minWidth: "22rem",
+        minWidth: "30rem",
         width: "100%",
         boxShadow: "0 0 12px 0px #696FC7",
     },

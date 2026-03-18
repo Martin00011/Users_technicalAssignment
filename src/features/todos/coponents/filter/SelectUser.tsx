@@ -13,16 +13,11 @@ export default function SelectUser(){
         filterByUserId(userId);
     };
 
-    const onSearch = (value: string) => {
-        console.log('search:', value);
-    };
-
     return (
         <div>
             <Divider titlePlacement="start" style={{ borderColor: '#722ed188' }}>User</Divider>
             <Select
                 style={{minWidth: "100%"}}
-                showSearch={{ optionFilterProp: 'label', onSearch }}
                 placeholder="Select a person"
                 onChange={onChange}
                 options={[{value: null, label: "All Users"}, ...users.map(u => ({value: u.id, label: u.name}))]}
