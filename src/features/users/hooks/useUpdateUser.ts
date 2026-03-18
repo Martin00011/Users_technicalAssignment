@@ -30,11 +30,11 @@ export default function useUpdateUser(user: UserT, setIsOpen: (value: boolean) =
         setIsUserUpdated(false);
     }
 
-    const handleSubmit = ()=>{
+    const handleSave = ()=>{
         dispatch(editUser(currentUser));
         setIsUserUpdated(false);
     }
 
 
-    return {currentUser, isUserUpdated, handleSubmit, handleUndo, handleUpdate};
+    return {currentUser, isUserUpdated, handleSave, handleUndo, handleUpdate};
 }

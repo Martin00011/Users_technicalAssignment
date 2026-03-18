@@ -21,7 +21,7 @@ const styles: DescriptionsProps['styles'] = {
 export default function UserDetails(){
     const { user } = usePostsContext();
     const [isOpen, setIsOpen] = useState<boolean>(false);
-    const {currentUser, isUserUpdated, handleSubmit, handleUndo, handleUpdate} = useUpdateUser(user, setIsOpen);
+    const {currentUser, isUserUpdated, handleSave, handleUndo, handleUpdate} = useUpdateUser(user, setIsOpen);
     
     const items: DescriptionsProps['items'] = [
         {
@@ -68,7 +68,7 @@ export default function UserDetails(){
                 styles={styles}  
                 extra={
                     <UserDetailsActions 
-                        onSave={handleSubmit} 
+                        onSave={handleSave} 
                         onUndo={handleUndo} 
                         onEdit={()=>setIsOpen(true)} 
                         isDisabled={!isUserUpdated}
@@ -78,9 +78,9 @@ export default function UserDetails(){
                 title={<p> <Avatar src="https://uxwing.com/wp-content/themes/uxwing/download/peoples-avatars/man-user-circle-icon.png" /> {currentUser.name}</p>} 
                 items={items} 
             />
-            <MainModal isModalOpen={isOpen} handleCancel={()=>setIsOpen(false)} footer={false} title="Edit User">
+            {isOpen && <MainModal isModalOpen={isOpen} handleCancel={()=>setIsOpen(false)} footer={false} title="Edit User">
                 <EditForm userData={currentUser} onSubmit={handleUpdate}/>
-            </MainModal>
+            </MainModal>}
             <Divider style={{ paddingInline: '2rem', borderColor: "#33333357" }} titlePlacement="start">{user.name}'s Posts</Divider>
         </>
     )

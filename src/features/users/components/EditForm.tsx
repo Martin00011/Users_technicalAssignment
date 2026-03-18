@@ -33,10 +33,10 @@ export default function EditForm({userData, onSubmit}: EditFormPropsT){
         setIsUpdated(false);
     }
 
+
     useEffect(()=>{
         autoPopulateForm(userData);
     }, [userData])
-
     
 
     return (

@@ -19,12 +19,12 @@ const { Meta } = Card;
 export default function UserCardMain({ user } : UserCardPropsT){
     const [expanded, setExpanded] = useState(false);
     const [isOpen, setIsOpen] = useState<boolean>(false);
-    const {currentUser, isUserUpdated, handleSubmit, handleUndo, handleUpdate} = useUpdateUser(user, setIsOpen);
+    const {currentUser, isUserUpdated, handleSave, handleUndo, handleUpdate} = useUpdateUser(user, setIsOpen);
 
     const actions = [ 
         <Link to={`/posts/${user.id}`}><Button onClick={()=>setExpanded(prev=> !prev)} icon={<EyeOutlined />} variant="link" color="purple">Posts</Button></Link>,
         <Button onClick={()=>setIsOpen(true)} icon={<EditOutlined />} variant="link" color="purple">Edit</Button>,
-        <Button disabled={isUserUpdated === false} onClick={handleSubmit} icon={<SaveOutlined />} variant="link" color="green">Save</Button>,
+        <Button disabled={isUserUpdated === false} onClick={handleSave} icon={<SaveOutlined />} variant="link" color="green">Save</Button>,
         <Popconfirm
             title="Undo Changes"
             description="Are you sure to undo changes?"
@@ -52,9 +52,10 @@ export default function UserCardMain({ user } : UserCardPropsT){
             >
                 <Meta {...metaCardProps} title={currentUser.name} />
             </Card>
-            <MainModal isModalOpen={isOpen} handleCancel={()=>setIsOpen(false)} footer={false} title="Edit User">
+            {isOpen && <MainModal isModalOpen={isOpen} handleCancel={()=>setIsOpen(false)} footer={false} title="Edit User">
                 <EditForm userData={currentUser} onSubmit={handleUpdate}/>
             </MainModal>
+            }
         </>
     );
 }

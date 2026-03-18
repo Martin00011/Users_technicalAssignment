@@ -12,7 +12,6 @@ export default function useDeletePost(dispatch: PostsDispatchT) {
 
     try {
       await apiClient.delete(`${USER_POSTS_EP}asd/${postId}`);
-
       dispatch({
         type: "DELETE_POST",
         payload: postId,
