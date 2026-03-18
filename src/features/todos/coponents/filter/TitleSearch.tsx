@@ -17,7 +17,6 @@ export default function TitleSearch(){
                 placeholder="Searched Title..."
                 allowClear
                 enterButton="Search"
-                size="large"
                 onSearch={onSearch}
             />
         </div>

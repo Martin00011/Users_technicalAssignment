@@ -4,7 +4,6 @@ import TextArea from 'antd/es/input/TextArea';
 import { useEffect, useState } from 'react';
 import { buildRules } from '../../../shared/utils/validationRules';
 
-
 type EditFormPropsT = {
     postData: PostT,
     onSubmit: (data: EditPostsFormFieldsT)=>void
@@ -26,7 +25,6 @@ export default function EditPostsForm({postData, onSubmit}: EditFormPropsT){
         autoPopulateForm(data);
         setIsUpdated(false);
     }
-
     
     useEffect(() => {
         autoPopulateForm(postData);
@@ -40,7 +38,7 @@ export default function EditPostsForm({postData, onSubmit}: EditFormPropsT){
             onFinish={onSubmit}
             autoComplete="off"
             layout="vertical"
-            onChange={()=>setIsUpdated(true)}
+            onValuesChange={()=>setIsUpdated(true)}
         >
             <Form.Item<EditPostsFormFieldsT>
                 label="Title"

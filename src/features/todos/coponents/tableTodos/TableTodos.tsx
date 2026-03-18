@@ -31,7 +31,7 @@ export default function TableTodos(){
     if(error)return <h1>{error}</h1>
 
     return (
-        <div style={{padding: "4rem"}}>
+        <div className="table-container">
             <Table<DataType>
                 {...tableProps}
                 styles={stylesFn}
@@ -75,10 +75,9 @@ const stylesFn: TableProps<DataType>['styles'] = {
         color: '#e0e0e0',
         borderRadius: 8,
         boxShadow: '0 4px 20px rgba(0,0,0,0.3)',
-        margin: "2rem",
       },
       title: {
-        backgroundImage: 'linear-gradient(90deg, #722ed1, #836fff)',
+        backgroundImage: 'linear-gradient(90deg, #722ed1, #8b38ff)',
         color: '#fff',
         fontSize: '1.25rem',
         fontWeight: 600,

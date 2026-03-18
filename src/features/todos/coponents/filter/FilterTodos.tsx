@@ -22,5 +22,3 @@ export default function FilterTodos(){
         </Flex>
     )
 }
-
-//#722ed1

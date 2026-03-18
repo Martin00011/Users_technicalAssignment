@@ -63,3 +63,20 @@ h5,
 h6 {
   overflow-wrap: break-word;
 }
+
+
+//
+.table-container {
+  padding: 4rem;
+}
+
+@media (max-width: 500px) {
+  
+  html {
+    font-size: 13px;
+  }
+
+  .table-container {
+    padding: 0;
+  }
+}
