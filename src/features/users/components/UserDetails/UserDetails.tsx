@@ -20,10 +20,11 @@ const styles: DescriptionsProps['styles'] = {
 
 
 export default function UserDetails(){
+    //TODO: Get user by ID from here to avoid unnecessary rerenders
     const { user } = usePostsContext();
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const {currentUser, isUserUpdated, handleSave, handleUndo, handleUpdate} = useUpdateUser(user, setIsOpen);
-    
+
     const items: DescriptionsProps['items'] = [
         {
             label: 'UserName',

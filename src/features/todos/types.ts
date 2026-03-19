@@ -9,4 +9,5 @@ export type TodosFiltersT = {
     status: "all" | "completed" | "pending";
     title: string;
     userId: number | null;
+    userName: string;
 }

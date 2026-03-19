@@ -13,7 +13,7 @@ export default function TodosPage(){
             <Divider style={{ borderColor: '#722ed188' }}>
                 <h1 style={{color: "#722ed1", margin: "1rem"}}>All Tasks <ScheduleOutlined /></h1>
             </Divider>
-            <FilterTodos />
+            <FilterTodos/>
             <TableTodos/>
         </>
     )

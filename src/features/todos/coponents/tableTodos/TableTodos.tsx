@@ -6,11 +6,12 @@ import { createStaticStyles } from "antd-style";
 import { updateStatus } from "../../../../store/todos/todosSlice";
 import type { TablePaginationPlacement } from "antd/es/table/interface";
 import ErrorAlert from "../../../../shared/components/ErrorAlert";
+import TableHeader from "./TableHeader";
 
 
 
 export default function TableTodos(){
-    const {isLoading, error} = useSelector((state: RootState)=> state.todos);
+    const {isLoading, error, filters} = useSelector((state: RootState)=> state.todos);
     const todos = useSelector((state: RootState)=> selectFilteredTodos(state));
     const dispatch = useDispatch();
     
@@ -36,7 +37,7 @@ export default function TableTodos(){
             <Table<DataType>
                 {...tableProps}
                 styles={stylesFn}
-                title={() => "Tasks"}
+                title={() => <TableHeader userName={filters.userName} todosCount={todos.length}/>}
                 size="large"
                 bordered={true}
                 loading={isLoading}

@@ -1,8 +1,8 @@
 import Loading from "../../../shared/components/Loading";
-import type { RootState } from "../../../store/store";
 import { useSelector } from "react-redux";
 import UserCardMain from "./UserCard/UserCardMain";
 import ErrorAlert from "../../../shared/components/ErrorAlert";
+import { selectUsersData } from "../../../store/users/usersSelectors";
 
 
 
@@ -14,19 +14,17 @@ const usersListStyle: React.CSSProperties = {
     alignItems: "center"
 };
 
-
+//TODO: Check if loading state is possible to be hadled by Ant component
 export default function UsersList(){
-    const {users, isLoading, error} = useSelector((state: RootState)=> state.users);
+    const { users, isLoading, error } = useSelector(selectUsersData);
+    
     if(error) return <ErrorAlert description={error}/>
 
     return (
         <li style={usersListStyle}>
             {
                 isLoading 
-                ?
-                    <Loading/>
-                :
-                (
+                ? <Loading/> : (
                     users.length > 0 
                     ?
                         users.map(el=> <UserCardMain key={el.id} user={el}/>)

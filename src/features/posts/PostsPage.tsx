@@ -3,13 +3,13 @@ import { useLoadPosts } from "./hooks/useLoadPosts";
 import { PostsContext } from "./postContext";
 import Loading from "../../shared/components/Loading";
 import { useSelector } from "react-redux";
-import { selectUserById } from "../../store/users/usersSelectors";
 import type { RootState } from "../../store/store";
 import type { PostsActionT, PostT } from "./types";
 import { useReducer } from "react";
 import PostsList from "./components/PostList";
 import UserDetails from "../users/components/UserDetails/UserDetails";
 import ErrorAlert from "../../shared/components/ErrorAlert";
+import { usersSelectors } from "../../store/users/usersSlice";
 
 function postsReducer(state: PostT[], action: PostsActionT): PostT[] {
   switch (action.type) {
@@ -35,10 +35,10 @@ export default function PostsPage(){
   const [ posts, dispatch ] = useReducer(postsReducer, []);
   const { isLoading: isPostsLoading, error } = useLoadPosts(userId!, dispatch);
   const isUserLoading = useSelector((state: RootState)=> state.users.isLoading);
-
   const user = useSelector((state: RootState) =>
-      selectUserById(state, userId!)
-  )
+      usersSelectors.selectById(state, userId!)
+  );
+
 
   if(user === undefined || isUserLoading) return <Loading/>;
   if(user === null) return <ErrorAlert title="User 404" description="User not exist!"/>;

@@ -13,8 +13,8 @@ export default function useFilterTodos(){
         setTimeout(()=>dispatch(setTodosIsLoading(false)), 300)
     }
 
-    const filterByUserId = (userId: TodosFiltersT["userId"])=>{
-        dispatch(setFilters({...filters, userId}));
+    const filterByUserId = (userId: TodosFiltersT["userId"], userName: string)=>{
+        dispatch(setFilters({...filters, userId, userName}));
         fakeFallbackLoading();
     }
 

@@ -22,6 +22,7 @@ const initialState: TodosState = {
         status: "all",
         title: "",
         userId: null,
+        userName: "All Users",
     }
 };
 
