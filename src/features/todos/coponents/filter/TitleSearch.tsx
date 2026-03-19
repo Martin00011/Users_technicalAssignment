@@ -10,6 +10,11 @@ export default function TitleSearch(){
         filterByTitle(value.trim());
     };
 
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value.trim();
+        filterByTitle(value);
+    };
+
     return (
         <div>
             <Divider titlePlacement="start" style={{ borderColor: '#722ed188' }}>Search</Divider>
@@ -18,6 +23,7 @@ export default function TitleSearch(){
                 allowClear
                 enterButton="Search"
                 onSearch={onSearch}
+                onChange={handleChange}
             />
         </div>
     )

@@ -125,7 +125,7 @@ export default function EditForm({userData, onSubmit}: EditFormPropsT){
 
             <Form.Item label={null}>
                 <Flex gap="1rem">
-                    <Button  variant="solid" color='purple' htmlType="submit">
+                    <Button disabled={!isUpdated} variant="solid" color='purple' htmlType="submit">
                         Submit
                     </Button>
                     <Popconfirm

@@ -9,13 +9,6 @@ export default function SelectUser(){
     const { users } = useSelector(selectUsersData);
     const filters = useSelector((state: RootState)=>state.todos.filters);
     
-
-    const onChange = (userId: number | null, userName: string)  => {
-        console.log(userId, userName);
-        
-        filterByUserId(userId, userName);
-    };
-
     return (
         <div>
             <Divider titlePlacement="start" style={{ borderColor: '#722ed188' }}>User</Divider>
@@ -24,7 +17,7 @@ export default function SelectUser(){
                 placeholder="Select a person"
                 onChange={(value, option)=>{
                     if (!option || Array.isArray(option)) return;
-                    onChange(value, option.label)
+                    filterByUserId(value, option.label);
                 }}
                 options={[{value: null, label: "All Users"}, ...users.map(u => ({value: u.id, label: u.name}))]}
                 defaultValue={null}

@@ -10,6 +10,7 @@ import PostsList from "./components/PostList";
 import UserDetails from "../users/components/UserDetails/UserDetails";
 import ErrorAlert from "../../shared/components/ErrorAlert";
 import { usersSelectors } from "../../store/users/usersSlice";
+import { Spin } from "antd";
 
 function postsReducer(state: PostT[], action: PostsActionT): PostT[] {
   switch (action.type) {
@@ -36,7 +37,7 @@ export default function PostsPage(){
   const { isLoading: isPostsLoading, error } = useLoadPosts(userId!, dispatch);
   const isUserLoading = useSelector((state: RootState)=> state.users.isLoading);
   const user = useSelector((state: RootState) =>
-      usersSelectors.selectById(state, userId!)
+      usersSelectors.selectById(state, parseInt(userId!))
   );
 
 
@@ -46,7 +47,7 @@ export default function PostsPage(){
   return (
     <PostsContext.Provider value={{ posts, user, dispatch }}>
         <UserDetails />
-        {error ? <ErrorAlert description={error}/> : isPostsLoading ? <Loading/> : <PostsList/>}
+        {error ? <ErrorAlert description={error}/> : <Spin spinning={isPostsLoading} size="large">{<PostsList/>}</Spin>}
     </PostsContext.Provider>
   )
 }

@@ -17,7 +17,7 @@ export type UserCompanyT = {
 }
 
 export type UserT = {
-    id: string,
+    id: number,
     name: string,
     username: string,
     email: string,

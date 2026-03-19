@@ -1,4 +1,4 @@
-import { Avatar, Descriptions, Divider, type DescriptionsProps } from "antd";
+import { Avatar, Descriptions, Divider, Skeleton, type DescriptionsProps } from "antd";
 import { usePostsContext } from "../../../posts/hooks/usePostsContext";
 import UserDetailsActions from "./UserDetailsActions";
 import MainModal from "../../../../shared/components/MainModal";
@@ -63,6 +63,21 @@ export default function UserDetails(){
             children: currentUser.company.name,
         },
     ];
+
+    if (!user || !currentUser) {
+        // Skeleton placeholders
+        return (
+            <>
+                <Skeleton
+                    avatar={{ size: 64, shape: 'circle' }}
+                    paragraph={{ rows: 8 }}
+                    active
+                    title={false}
+                />
+                <Divider style={{ paddingInline: '2rem', borderColor: "#33333357" }} />
+            </>
+        );
+    }
 
     return (
         <>

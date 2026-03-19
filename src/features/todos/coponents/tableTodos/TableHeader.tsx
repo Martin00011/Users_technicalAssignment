@@ -8,7 +8,7 @@ type TableHeaderPropsT = {
 }
 
 export default function TableHeader({userName, todosCount}: TableHeaderPropsT){
-    
+
     return (
         <Flex align="center" gap="small" justify="space-between">
             <h3><UserOutlined /> {userName}</h3>
