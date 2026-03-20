@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import type { AppDispatch, RootState } from "../../../store/store";
+import type { AppDispatch } from "../../../store/store";
 import { fetchTodos } from "../../../store/todos/todosThunks";
 import { todosSelectors } from "../../../store/todos/todosSlice";
 
