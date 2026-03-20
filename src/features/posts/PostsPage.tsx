@@ -41,8 +41,8 @@ export default function PostsPage(){
   );
 
 
-  if(user === undefined || isUserLoading) return <Loading/>;
-  if(user === null) return <ErrorAlert title="User 404" description="User not exist!"/>;
+  if(isUserLoading) return <Loading/>;
+  if(user === undefined) return <ErrorAlert title="User 404" description="User not exist!"/>;
 
   return (
     <PostsContext.Provider value={{ posts, user, dispatch }}>

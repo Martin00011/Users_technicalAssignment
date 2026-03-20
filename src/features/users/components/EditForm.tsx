@@ -69,7 +69,7 @@ export default function EditForm({userData, onSubmit}: EditFormPropsT){
             <Form.Item<FormFieldsT>
                 label="Email"
                 name="email"
-                rules={buildRules({ field: "Email", type: "email" })}
+                rules={buildRules({ field: "Email", type: "email"})}
             >
                 <Input />
             </Form.Item>

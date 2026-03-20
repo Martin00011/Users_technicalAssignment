@@ -9,15 +9,19 @@ type RuleOptions = {
 export const buildRules = ({ field, min, type }: RuleOptions) => {
   const rules: Rule[] = [
     { required: true, message: `${field} is required` },
-    { whitespace: true, message: `${field} cannot be empty` },
-  ];
+    {validator: (_, value) => {
+        if (!value || min == undefined) return Promise.resolve();
 
-  if (min) {
-    rules.push({
-      min,
-      message: `${field} must be at least ${min} characters`,
-    });
-  }
+        const trimmed = value.trim();
+
+        if (trimmed.length < min) {
+          return Promise.reject(
+            new Error(`${field} must be more than ${min} characters`)
+          );
+        }
+        return Promise.resolve();
+    }},
+  ];
 
   if (type) {
     rules.push({
