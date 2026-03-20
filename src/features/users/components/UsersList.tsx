@@ -5,7 +5,6 @@ import { selectUsersData } from "../../../store/users/usersSelectors";
 import { Empty, Flex, Spin } from "antd";
 
 
-//TODO: Check if loading state is possible to be handled by Ant component
 export default function UsersList(){
     const { users, isLoading, error } = useSelector(selectUsersData);
     
