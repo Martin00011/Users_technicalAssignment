@@ -1,10 +1,10 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { createEntityAdapter, createSlice, type EntityState, type PayloadAction } from "@reduxjs/toolkit";
 import type { TodosFiltersT, TodoT } from "../../features/todos/types";
 import { fetchTodos } from "./todosThunks";
+import type { RootState } from "../store";
 
 
-type TodosState = {
-    todos: TodoT[];
+type TodosState = EntityState<TodoT, number> & {
     isLoading: boolean;
     error: string | null;
     currentPage: number;
@@ -12,8 +12,13 @@ type TodosState = {
     filters: TodosFiltersT
 };
 
-const initialState: TodosState = {
-    todos: [],
+
+
+// 1. Create adapter
+const todosAdapter = createEntityAdapter<TodoT>();
+
+// 2. Extend state
+const initialState: TodosState = todosAdapter.getInitialState({
     isLoading: false,
     error: null,
     currentPage: 1,
@@ -24,7 +29,7 @@ const initialState: TodosState = {
         userId: null,
         userName: "All Users",
     }
-};
+});
 
 
 
@@ -32,27 +37,20 @@ const todosSlice = createSlice({
     name: "todos",
     initialState,
     reducers: {
-        setTodos(state, action: PayloadAction<TodoT[]>) {
-            state.todos = action.payload;
-            state.isLoading = false;
-            state.error = null;
-        },
-        updateStatus(state, action: PayloadAction<number>){
-           const todo = state.todos.find(t => t.id === action.payload)
+        setTodos: todosAdapter.setAll,
+        addTodos: todosAdapter.addOne,
+        removeTodos: todosAdapter.removeOne,
+        editTodos: todosAdapter.upsertOne,
+        updateStatus(state, action: PayloadAction<number>) {
+            const id = action.payload;
+            const todo = state.entities[id];
             if (todo) {
-                todo.completed = !todo.completed;
-            }
-        },
-        setTodoAsCompleted(state, action: PayloadAction<number>){
-           const todo = state.todos.find(t => t.id === action.payload)
-            if (todo) {
-                todo.completed = true
-            }
-        },
-        setTodoAsPending(state, action: PayloadAction<number>){
-           const todo = state.todos.find(t => t.id === action.payload)
-            if(todo) {
-                todo.completed = false
+                todosAdapter.updateOne(state, {
+                    id,
+                    changes: {
+                        completed: !todo.completed,
+                    },
+                });
             }
         },
         setTodosIsLoading(state, action: PayloadAction<boolean>){
@@ -80,7 +78,7 @@ const todosSlice = createSlice({
         })
         .addCase(fetchTodos.fulfilled, (state, action: PayloadAction<TodoT[]>) => {
             state.isLoading = false;
-            state.todos = action.payload;
+            todosAdapter.setAll(state, action.payload);
         })
         .addCase(fetchTodos.rejected, (state, action) => {
             state.isLoading = false;
@@ -93,15 +91,17 @@ const todosSlice = createSlice({
 
 export const { 
     setTodos, 
-    setTodoAsCompleted, 
-    setTodoAsPending, 
     setTodosIsLoading, 
     setTodosError, 
     setPage, 
     setFilters, 
     resetFilters, 
-    updateStatus 
+    updateStatus,
 } = todosSlice.actions;
 
 
 export default todosSlice.reducer;
+
+export const todosSelectors = todosAdapter.getSelectors(
+  (state: RootState) => state.todos
+);

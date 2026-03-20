@@ -1,14 +1,11 @@
 import { createSelector } from '@reduxjs/toolkit';
 import type { RootState } from '../store';
-
-const selectTodos = (state: RootState) => {
-  return state.todos.todos
-};
+import { todosSelectors } from './todosSlice';
 
 const selectFilters = (state: RootState) => state.todos.filters
 
 export const selectFilteredTodos = createSelector(
-  [selectTodos, selectFilters],
+  [todosSelectors.selectAll, selectFilters],
   (todos, filters) => {
 
     return todos.filter(todo => {
